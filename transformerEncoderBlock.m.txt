@@ -1,0 +1,14 @@
+function layers = transformerEncoderBlock(prefix, embedDim, numHeads)
+
+layers = [
+    layerNormalizationLayer('Name',[prefix '_ln1'])
+    selfAttentionLayer(numHeads, embedDim, ...
+        'Name',[prefix '_attn'])
+
+    layerNormalizationLayer('Name',[prefix '_ln2'])
+    fullyConnectedLayer(embedDim*4,'Name',[prefix '_fc1'])
+    reluLayer('Name',[prefix '_relu'])
+    fullyConnectedLayer(embedDim,'Name',[prefix '_fc2'])
+];
+
+end

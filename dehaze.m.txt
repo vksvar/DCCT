@@ -1,0 +1,15 @@
+
+I = im2single(imread('21_outdoor_hazy.jpg'));
+%I = im2single(imread('49_hazy.png'));
+%I = im2single(imread('tianjing_2.png'));
+
+
+lgraph = dcctNet();
+net = dlnetwork(lgraph);
+
+% load('dcct_weights.mat','net')
+
+J = dcctDehaze(net, I);
+
+imshowpair(I, J, 'montage')
+title('Hazy vs DCCT Dehazed')

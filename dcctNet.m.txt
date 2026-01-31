@@ -1,0 +1,50 @@
+function lgraph = dcctNet()
+
+input = imageInputLayer([NaN NaN 3], ...
+    'Normalization','none', ...
+    'Name','input');
+
+% Dense CNN encoder
+dense1 = denseConvBlock('dense1',32,3);
+dense2 = denseConvBlock('dense2',64,3);
+
+% Patch embedding
+patch = patchEmbedding(128, 4);
+
+% Transformer blocks
+trans1 = transformerEncoderBlock('trans1',128,4);
+trans2 = transformerEncoderBlock('trans2',128,4);
+
+% Decoder
+decoder = [
+    transposedConv2dLayer(4,64,'Stride',4,'Name','up1')
+    reluLayer('Name','up_relu1')
+
+    convolution2dLayer(3,32,'Padding','same','Name','dec_conv')
+    reluLayer('Name','dec_relu')
+
+    convolution2dLayer(3,3,'Padding','same','Name','output')
+];
+
+% Build graph
+lgraph = layerGraph(input);
+
+lgraph = addLayers(lgraph, dense1);
+lgraph = addLayers(lgraph, dense2);
+lgraph = addLayers(lgraph, patch);
+lgraph = addLayers(lgraph, trans1);
+lgraph = addLayers(lgraph, trans2);
+lgraph = addLayers(lgraph, decoder);
+
+% Connections
+lgraph = connectLayers(lgraph,'input','dense1_conv1');
+lgraph = connectLayers(lgraph,'dense1_relu3','dense2_conv1');
+
+lgraph = connectLayers(lgraph,'dense2_relu3','patch_embed');
+
+lgraph = connectLayers(lgraph,'patch_embed','trans1_ln1');
+lgraph = connectLayers(lgraph,'trans1_fc2','trans2_ln1');
+
+lgraph = connectLayers(lgraph,'trans2_fc2','up1');
+
+end

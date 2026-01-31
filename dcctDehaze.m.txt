@@ -1,0 +1,7 @@
+function J = dcctDehaze(net, I)
+
+R = predict(net, I);  % residual
+J = I + R;
+
+J = max(min(J,1),0);
+end

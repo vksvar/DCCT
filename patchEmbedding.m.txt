@@ -1,0 +1,10 @@
+function layers = patchEmbedding(embedDim, patchSize)
+
+layers = [
+    convolution2dLayer(patchSize, embedDim, ...
+        'Stride', patchSize, ...
+        'Padding','none', ...
+        'Name','patch_embed')
+];
+
+end

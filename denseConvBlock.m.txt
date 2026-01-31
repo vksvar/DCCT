@@ -1,0 +1,17 @@
+function layers = denseConvBlock(prefix, numFilters, numLayers)
+
+layers = [];
+inputName = '';
+
+for i = 1numLayers
+    convName = sprintf('%s_conv%d', prefix, i);
+    reluName = sprintf('%s_relu%d', prefix, i);
+
+    layers = [
+        layers
+        convolution2dLayer(3,numFilters,'Padding','same','Name',convName)
+        reluLayer('Name',reluName)
+    ];
+end
+
+end
